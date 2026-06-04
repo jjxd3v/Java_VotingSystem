@@ -1,0 +1,450 @@
+
+package View;
+import java.awt.Image;
+import java.sql.*;
+import java.sql.Connection;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+public class ViewVoter extends javax.swing.JFrame {
+    private String currentPosition = "";
+    private int selectedRow = -1;
+    
+    public ViewVoter() {
+        initComponents();
+        loadCandidates();
+        vote_btn.setEnabled(false);
+    }
+
+ 
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+    private void initComponents() {
+
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        vote_btn = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        next_btn = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
+
+        jPanel1.setBackground(new java.awt.Color(0, 0, 102));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 3));
+        jPanel1.setForeground(new java.awt.Color(0, 0, 102));
+
+        jPanel2.setBackground(new java.awt.Color(0, 153, 255));
+
+        jLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 3));
+
+        vote_btn.setBackground(new java.awt.Color(51, 255, 0));
+        vote_btn.setText("VOTE");
+        vote_btn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                vote_btnActionPerformed(evt);
+            }
+        });
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "FIRSTNAME", "LASTNAME", "POSITION", "PARTYLISTS"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, true, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        jTable1.addInputMethodListener(new java.awt.event.InputMethodListener() {
+            public void caretPositionChanged(java.awt.event.InputMethodEvent evt) {
+            }
+            public void inputMethodTextChanged(java.awt.event.InputMethodEvent evt) {
+                jTable1InputMethodTextChanged(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
+
+        next_btn.setBackground(new java.awt.Color(0, 255, 204));
+        next_btn.setText("NEXT");
+        next_btn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                next_btnActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/View/Untitled design (2).gif"))); // NOI18N
+        jLabel1.setText("jLabel1");
+
+        jLabel3.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(183, 183, 183)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(37, 37, 37)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addGap(176, 176, 176)
+                                        .addComponent(next_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(208, 208, 208)
+                                .addComponent(vote_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(324, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(112, 112, 112)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap(32, Short.MAX_VALUE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(vote_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(next_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addGap(47, 47, 47)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(144, 144, 144))
+        );
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap(64, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 12, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        pack();
+        setLocationRelativeTo(null);
+    }// </editor-fold>                        
+
+    private void jTable1InputMethodTextChanged(java.awt.event.InputMethodEvent evt) {                                               
+        
+    }                                              
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {                                     
+        if (evt.getClickCount() == 1) {
+        selectedRow = jTable1.getSelectedRow(); // Update the class-level selectedRow
+        if (selectedRow != -1) {
+            String firstName = (String) jTable1.getValueAt(selectedRow, 0);
+            String lastName = (String) jTable1.getValueAt(selectedRow, 1);
+            String position = (String) jTable1.getValueAt(selectedRow, 2);
+            String partylist = (String) jTable1.getValueAt(selectedRow, 3);
+            vote_btn.setEnabled(true);
+
+            // Get the image from the database
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+                Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/candidates_db", "root", "");
+
+                String sql = "SELECT IMAGE FROM candidates_tbl WHERE FIRSTNAME = ? AND LASTNAME = ?";
+                PreparedStatement preparedStatement = connection.prepareStatement(sql);
+                preparedStatement.setString(1, firstName);
+                preparedStatement.setString(2, lastName);
+                ResultSet resultSet = preparedStatement.executeQuery();
+
+                if (resultSet.next()) {
+                    Blob imageBlob = resultSet.getBlob("IMAGE");
+                    if (imageBlob != null) {
+                        byte[] imageBytes = imageBlob.getBytes(1L, (int) imageBlob.length());
+                        ImageIcon imageIcon = new ImageIcon(imageBytes);
+
+                        // Resize the image if necessary
+                        Image scaledImage = imageIcon.getImage().getScaledInstance(jLabel2.getWidth(), jLabel2.getHeight(), Image.SCALE_SMOOTH);
+                        imageIcon = new ImageIcon(scaledImage);
+
+                        jLabel2.setIcon(imageIcon);
+                    }
+                }
+
+                resultSet.close();
+                preparedStatement.close();
+                connection.close();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(this, "Error loading image: " + e.getMessage());
+            }
+
+            // Display details in a message dialog (You can create a new frame instead)
+            JOptionPane.showMessageDialog(this, "Candidate Details:\n" +
+                "Firstname: " + firstName + "\n" +
+                "Lastname: " + lastName + "\n" +
+                "Position: " + position + "\n" +
+                "Partylist: " + partylist);
+        }
+    }
+    }                                    
+
+    private void next_btnActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        jLabel2.setIcon(null);
+        vote_btn.setEnabled(true);
+        // Determine the next position based on the current position
+        switch (currentPosition) {
+            case "":
+                currentPosition = "Governor";
+                break;
+            case "Governor":
+                currentPosition = "Vice Governor";
+                break;
+            case "Vice Governor":
+                currentPosition = "Secretary";
+                break;
+            case "Secretary":
+                currentPosition = "Assistant Secretary";
+            
+            default:
+                JOptionPane.showMessageDialog(this, "You have reached the end of the voting process.");
+                // You might want to disable the "Next" button here
+                next_btn.setEnabled(false); 
+                this.dispose();
+                ViewLogin  login = new ViewLogin();
+                login.setVisible(true);
+                return;
+        }
+
+        loadCandidates(currentPosition); // Load candidates for the next position
+    
+    }                                        
+
+    private void vote_btnActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        if (selectedRow != -1) {
+        String firstName = (String) jTable1.getValueAt(selectedRow, 0);
+        String lastName = (String) jTable1.getValueAt(selectedRow, 1);
+        String position = (String) jTable1.getValueAt(selectedRow, 2);
+        String partylist = (String) jTable1.getValueAt(selectedRow, 3);
+
+        // Get the image from the database
+        byte[] imageBytes = getImageFromDatabase(firstName, lastName);
+
+        // Update the vote count in the database
+        updateVoteCount(firstName, lastName, position, partylist, imageBytes);
+        JOptionPane.showMessageDialog(this, "Vote recorded successfully!");
+
+        // Reset the selected row
+        selectedRow = -1;
+        vote_btn.setEnabled(false); // Disable the VOTE button after voting
+    } else {
+        JOptionPane.showMessageDialog(this, "Please select a candidate to vote for.");
+    }
+}
+
+private byte[] getImageFromDatabase(String firstName, String lastName) {
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/candidates_db", "root", "");
+
+        String sql = "SELECT IMAGE FROM candidates_tbl WHERE FIRSTNAME = ? AND LASTNAME = ?";
+        PreparedStatement preparedStatement = connection.prepareStatement(sql);
+        preparedStatement.setString(1, firstName);
+        preparedStatement.setString(2, lastName);
+        ResultSet resultSet = preparedStatement.executeQuery();
+
+        if (resultSet.next()) {
+            Blob imageBlob = resultSet.getBlob("IMAGE");
+            if (imageBlob != null) {
+                return imageBlob.getBytes(1L, (int) imageBlob.length());
+            }
+        }
+
+        resultSet.close();
+        preparedStatement.close();
+        connection.close();
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Error loading image: " + e.getMessage());
+    }
+    return null; // Return null if image not found
+
+    }                                        
+
+ 
+   
+    // Variables declaration - do not modify                     
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPopupMenu jPopupMenu1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JButton next_btn;
+    private javax.swing.JButton vote_btn;
+    // End of variables declaration                   
+private void loadCandidates() {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/candidates_db", "root", "");
+
+            String sql = "SELECT FIRSTNAME, LASTNAME, POSITION, PARTYLIST FROM candidates_tbl";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0); // Clear existing rows
+
+            while (resultSet.next()) {
+                String firstname = resultSet.getString("FIRSTNAME");
+                String lastname = resultSet.getString("LASTNAME");
+                String position = resultSet.getString("POSITION");
+                String partylist = resultSet.getString("PARTYLIST");
+
+                model.addRow(new Object[]{firstname, lastname, position, partylist});
+            }
+
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error loading candidates: " + e.getMessage());
+        }
+    }
+
+    private void loadCandidates(String position) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/candidates_db", "root", "");
+
+            String sql = "SELECT FIRSTNAME, LASTNAME, POSITION, PARTYLIST FROM candidates_tbl WHERE POSITION = ?";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, position);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0); // Clear existing rows
+
+            while (resultSet.next()) {
+                String firstname = resultSet.getString("FIRSTNAME");
+                String lastname = resultSet.getString("LASTNAME");
+                String pos = resultSet.getString("POSITION"); // Use "pos" to avoid conflict with "position" variable
+                String partylist = resultSet.getString("PARTYLIST");
+
+                model.addRow(new Object[]{firstname, lastname, pos, partylist});
+            }
+
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error loading candidates: " + e.getMessage());
+        }
+
+  
+    }
+ private void updateVoteCount(String firstName, String lastName, String position, String partylist, byte[] imageBytes) {
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/candidates_db", "root", "");
+
+        // Check if the candidate already exists in voting_results
+        String checkSql = "SELECT * FROM result_tbl WHERE FIRSTNAME = ? AND LASTNAME = ? AND POSITION = ?";
+        PreparedStatement checkStatement = connection.prepareStatement(checkSql);
+        checkStatement.setString(1, firstName);
+        checkStatement.setString(2, lastName);
+        checkStatement.setString(3, position);
+        ResultSet checkResult = checkStatement.executeQuery();
+
+        if (checkResult.next()) {
+            // Candidate exists, update the votes
+            String updateSql = "UPDATE result_tbl SET VOTES = VOTES + 1 WHERE FIRSTNAME = ? AND LASTNAME = ? AND POSITION = ?";
+            PreparedStatement updateStatement = connection.prepareStatement(updateSql);
+            updateStatement.setString(1, firstName);
+            updateStatement.setString(2, lastName);
+            updateStatement.setString(3, position);
+            updateStatement.executeUpdate();
+            updateStatement.close();
+        } else {
+            // Candidate does not exist, insert a new record
+        String insertSql = "INSERT INTO result_tbl (FIRSTNAME, LASTNAME, POSITION, PARTYLIST, VOTES, IMAGE) VALUES (?, ?, ?, ?,? , ?)";
+            PreparedStatement insertStatement = connection.prepareStatement(insertSql);
+            insertStatement.setString(1, firstName);
+            insertStatement.setString(2, lastName);
+            insertStatement.setString(3, position);
+            insertStatement.setString(4, partylist);
+            insertStatement.setInt(5, 1); // Set VOTES to 1
+            insertStatement.setBytes(6, imageBytes); // Set IMAGE to imageBytes
+            insertStatement.executeUpdate();
+            insertStatement.close();
+        }
+
+        checkResult.close();
+        checkStatement.close();
+        connection.close();
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(this, "Error updating vote count: " + e.getMessage());
+    }
+ }}
